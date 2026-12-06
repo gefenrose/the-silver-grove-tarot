@@ -311,8 +311,7 @@ textarea::placeholder { color: #56574d; font-style: italic; opacity: 1; }
 #model-progress { width: min(100%, 320px); height: 8px; accent-color: var(--ink); }
 #ai-result { overflow-wrap: anywhere; }
 .reflection-label { margin: 18px 0 0; font-size: 1.3rem; }
-.reflection-questions { margin: 6px 0 0; padding-inline-start: 1.25em; font-size: 1.18rem; }
-.reflection-questions li + li { margin-block-start: 6px; }
+#ai-result .reflection-question { margin-top: 6px; }
 #ai-result p { margin-top: 10px; animation: settle 450ms var(--ease) both; }
 .meanings { border-top: 1px solid #bac4c5; margin-top: 20px; padding-top: 13px; font-size: 1.16rem; }
 .meanings dl { margin: 8px 0 0; }

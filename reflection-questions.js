@@ -81,64 +81,26 @@ const topicQuestions = [
   ],
 ];
 
-const spreadQuestions = {
-  daily: [
-    ['What small choice today could reflect what you see in {first}?', 'איזו בחירה קטנה היום יכולה לשקף את מה שבולט לך בקלף {first}?'],
-    ['What detail in {first} would you like to keep in mind today?', 'איזה פרט בקלף {first} היית רוצה לזכור היום?'],
-    ['Where in your routine might the theme of {first} already be showing up?', 'איפה בשגרה שלך כבר אפשר לזהות את הנושא של הקלף {first}?'],
-    ['If {first} were an invitation to slow down, where would you take it up?', 'אילו הקלף {first} היה מזמין אותך להאט, באיזה חלק של היום היה מתאים לקבל את ההזמנה?'],
-    ['What is one ordinary moment you could look at differently after drawing {first}?', 'איזה רגע רגיל אפשר לראות קצת אחרת אחרי שליפת הקלף {first}?'],
-    ['What would you want to remember about {first} when you look back on today?', 'מה היית רוצה לזכור מהקלף {first} כשמסתכלים אחורה על היום הזה?'],
-  ],
-  timeline: [
-    ['What do {first} and {second} reveal about how your response to the situation has changed?', 'מה הקלפים {first} ו־{second} מראים על השינוי באופן שבו הגבת למצב?'],
-    ['What from the past would you like to carry forward, and what could you leave behind?', 'מה מהעבר היית רוצה לקחת להמשך, ועל מה אפשר לוותר?'],
-    ['What could you do now if you wanted to make room for the possibility you see in {third}?', 'מה אפשר לעשות עכשיו כדי לפנות מקום לאפשרות שרואים בקלף {third}?'],
-    ['Where do you see a recurring pattern across the three cards, and when does it break?', 'איפה מופיע דפוס חוזר בשלושת הקלפים, ובאיזה רגע הוא משתנה?'],
-    ['What does {focus} bring into view that you hadn’t considered before?', 'מה הקלף {focus} מעלה שלא עלה בדעתך קודם?'],
-    ['Which shift between the past and present would you like to continue making?', 'איזה שינוי בין העבר להווה היית רוצה להמשיך לטפח?'],
-  ],
-  crossroads: [
-    ['What does {first} make more visible about the first path?', 'מה הקלף {first} מבהיר לך לגבי הדרך הראשונה?'],
-    ['Which possibility in the second path comes into focus with {second}?', 'איזו אפשרות בדרך השנייה בולטת יותר בעזרת הקלף {second}?'],
-    ['What trade-off becomes easier to name when you compare {first} and {second}?', 'על איזה ויתור קל יותר להצביע כשמשווים בין הקלפים {first} ו־{second}?'],
-    ['What question would {third} ask about both paths?', 'איזו שאלה הקלף {third} היה שואל על שתי הדרכים?'],
-    ['Which part of each path could you explore without making a commitment today?', 'איזה חלק בכל אחת מהדרכים אפשר לבדוק בלי להתחייב היום?'],
-    ['Where does {focus} bring up something the two options have in common?', 'איפה הקלף {focus} מעלה דבר שמשותף לשתי האפשרויות?'],
-  ],
-  celtic: [
-    ['What connection do you see between {first} at the center and {second} as the challenge?', 'איזה קשר מופיע בין הקלף {first} במרכז לבין הקלף {second} בעמדת האתגר?'],
-    ['How does the foundation card, {foundation}, change the way you understand the challenge?', 'איך קלף היסוד, {foundation}, משנה את האופן שבו האתגר נראה לך?'],
-    ['What does {focus} draw your attention to among the many cards in this spread?', 'לאיזה חלק בפריסה מפנה הקלף {focus} את תשומת הלב?'],
-    ['How do your hopes and fears affect the way you see the possible outcome?', 'איך התקוות והחששות שלך משפיעים על האופן שבו התוצאה האפשרית נראית לך?'],
-    ['What is one thing you can influence, and one external factor you could account for?', 'על איזה דבר אחד אפשר להשפיע, ואיזה גורם חיצוני כדאי להביא בחשבון?'],
-    ['What does {outcome} make worth watching for as this situation develops?', 'למה כדאי לשים לב כשהמצב מתפתח, בהשראת הקלף {outcome}?'],
-  ],
-};
+const generalQuestions = [
+  ['What feels worth giving your attention to right now?', 'מה ראוי לתשומת הלב שלך כרגע?'],
+  ['What could make tomorrow a little easier than today?', 'מה יכול להפוך את מחר לקצת יותר קל מהיום?'],
+  ['Which expectation could you reconsider?', 'איזו ציפייה אפשר לבחון מחדש?'],
+  ['What would you like to make more room for this week?', 'לאיזה דבר היית רוצה לפנות יותר מקום השבוע?'],
+  ['Where would a small pause help you see more clearly?', 'איפה עצירה קצרה יכולה לעזור לך לראות את הדברים בבהירות רבה יותר?'],
+  ['What could you try this week to learn a little more about what you need?', 'מה אפשר לנסות השבוע כדי להבין קצת יותר מה נחוץ לך?'],
+];
 
 // Each pool cycles from a random starting point, avoiding repeats until all its variants have appeared.
 const cursors = new Map();
 
-function nextFrom(pool, count) {
-  const start = cursors.get(pool) ?? Math.floor(Math.random() * pool.length);
-  cursors.set(pool, (start + count) % pool.length);
-  return Array.from({ length: count }, (_, i) => pool[(start + i) % pool.length]);
+// Keep the array result for existing clients while their cached app updates.
+export function selectQuestions(_spread, lensIndex) {
+  const pool = topicQuestions[lensIndex] ?? generalQuestions;
+  const index = cursors.get(pool) ?? Math.floor(Math.random() * pool.length);
+  cursors.set(pool, (index + 1) % pool.length);
+  return [pool[index]];
 }
 
-export function selectQuestions(spread, lensIndex) {
-  const topical = topicQuestions[lensIndex];
-  const spreadPool = spreadQuestions[spread];
-  return topical ? [...nextFrom(topical, 1), ...nextFrom(spreadPool, 1)] : nextFrom(spreadPool, 2);
-}
-
-export function localizeQuestion(pair, language, cards, emphasis) {
-  const values = {
-    first: cards[0]?.name,
-    second: cards[1]?.name,
-    third: cards[2]?.name,
-    foundation: cards[3]?.name,
-    outcome: cards[9]?.name,
-    focus: (cards[emphasis] ?? cards[0])?.name,
-  };
-  return pair[language === 'he' ? 1 : 0].replace(/\{(\w+)\}/g, (_, key) => values[key]);
+export function localizeQuestion(pair, language) {
+  return pair[language === 'he' ? 1 : 0];
 }

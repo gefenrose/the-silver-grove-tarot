@@ -1,10 +1,10 @@
 import { deck } from './deck.js';
 
 import { localizeCard } from './deck-he.js';
-import { spreads, translations } from './locale.js?v=4';
+import { spreads, translations } from './locale.js?v=5';
 import { lenses, generalLens, makeReading } from './reading-content.js?v=4';
 import { hebrewLenses, hebrewGeneralLens, makeHebrewReading } from './reading-he.js?v=4';
-import { localizeQuestion, selectQuestions } from './reflection-questions.js';
+import { localizeQuestion, selectQuestions } from './reflection-questions.js?v=5';
 
 const byId = id => document.getElementById(id);
 const form = byId('spread-form');
@@ -144,16 +144,14 @@ function updateDrawLabels(cards) {
 }
 
 function renderReading(cards) {
-  const { lensIndex, emphasis, questions } = readingSelection;
+  const { lensIndex, question } = readingSelection;
   const { paragraphs } = language === 'he'
     ? makeHebrewReading(draw.key, cards, hebrewLenses[lensIndex] ?? hebrewGeneralLens)
     : makeReading(draw.key, cards, lenses[lensIndex] ?? generalLens);
-  const list = element('ul', 'reflection-questions');
-  list.append(...questions.map(pair => element('li', '', localizeQuestion(pair, language, cards, emphasis))));
   interpretation.replaceChildren(
     ...paragraphs.map(text => element('p', '', text)),
     element('h3', 'reflection-label', copy('reflection')),
-    list,
+    element('p', 'reflection-question', localizeQuestion(question, language)),
   );
 }
 
@@ -292,8 +290,8 @@ function handleWorkerMessage({ data }) {
       readButton.hidden = true;
       modelNote.hidden = true;
       readingSelection = {
-        ...data.selection,
-        questions: selectQuestions(draw.key, data.selection.lensIndex),
+        lensIndex: data.selection.lensIndex,
+        question: selectQuestions(draw.key, data.selection.lensIndex)[0],
       };
       renderReading(displayCards());
       break;
