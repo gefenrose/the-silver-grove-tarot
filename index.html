@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14271f">
+  <meta name="description" content="Draw from the Rider–Waite–Smith tarot deck and explore your spread with a private, AI-guided reading.">
+  <title>The Silver Grove | Tarot Readings</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/sprig.svg">
+  <link rel="preload" href="./assets/eb-garamond-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="wordmark" href="#" aria-label="The Silver Grove home" data-i18n-label="home"><img src="./assets/sprig.svg" alt="" width="62" height="45"><span data-i18n="brand">The Silver Grove</span></a>
+      <nav aria-label="Main navigation" data-i18n-label="nav">
+        <a id="reading-link" href="#reading" data-i18n="reading">Reading</a>
+        <button type="button" class="text-button deck-open" data-i18n="about">About the deck</button>
+        <button class="language-toggle text-button" type="button" aria-label="Switch to Hebrew"><span lang="he" dir="auto">עברית</span></button>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div id="welcome">
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <h1 id="hero-heading" tabindex="-1"><span data-i18n="heroFirst">Tarot at</span> <em data-i18n="heroSecond">The Silver Grove</em></h1>
+            <p data-i18n="heroIntro">Choose a spread, draw your cards, and reflect with an AI-guided reading.</p>
+            <a class="button button-silver" href="#reading" data-i18n="choose">Choose a spread</a>
+          </div>
+          <div class="hero-deck" aria-hidden="true">
+            <img class="fan-back fan-left" src="./assets/card-back-silver.webp" alt="" width="195" height="325">
+            <img class="fan-back fan-right" src="./assets/card-back-silver.webp" alt="" width="195" height="325">
+            <img class="fan-face" src="./assets/tarot/tarot-major-18.webp" alt="" width="205" height="335">
+          </div>
+        </div>
+      </section>
+      <section id="reading" class="spread-section page-width" aria-labelledby="spread-heading">
+        <h2 id="spread-heading" tabindex="-1" data-i18n="spreadTitle">Choose your spread</h2>
+        <p class="section-lead" data-i18n="spreadIntro">Start with a single card or explore a question from several angles.</p>
+        <form id="spread-form">
+          <fieldset class="spreads">
+            <legend class="sr-only" data-i18n="spreadLegend">Tarot spread</legend>
+            <label class="spread-option" data-spread="daily">
+              <input type="radio" name="spread" value="daily" checked>
+              <span class="spread-tile">
+                <svg class="spread-icon" viewBox="0 0 144 110" aria-hidden="true"><rect x="53" y="27" width="38" height="58" rx="4"/></svg>
+                <span class="spread-name">Daily Draw</span>
+                <span class="card-count">1 card</span>
+                <span class="spread-description">A focused insight for today.</span>
+              </span>
+            </label>
+            <label class="spread-option" data-spread="timeline">
+              <input type="radio" name="spread" value="timeline">
+              <span class="spread-tile">
+                <svg class="spread-icon" viewBox="0 0 144 110" aria-hidden="true"><rect x="5" y="27" width="37" height="58" rx="4"/><rect x="53.5" y="27" width="37" height="58" rx="4"/><rect x="102" y="27" width="37" height="58" rx="4"/></svg>
+                <span class="spread-name">Past, Present &amp; Future</span>
+                <span class="card-count">3 cards</span>
+                <span class="spread-description">See how the past, present, and future connect around your question.</span>
+              </span>
+            </label>
+            <label class="spread-option" data-spread="crossroads">
+              <input type="radio" name="spread" value="crossroads">
+              <span class="spread-tile">
+                <svg class="spread-icon" viewBox="0 0 144 110" aria-hidden="true"><rect x="16" y="53" width="32" height="49" rx="3"/><rect x="56" y="7" width="32" height="49" rx="3"/><rect x="96" y="53" width="32" height="49" rx="3"/></svg>
+                <span class="spread-name">Crossroads</span>
+                <span class="card-count">3 cards</span>
+                <span class="spread-description">Explore your options and the potential outcomes.</span>
+              </span>
+            </label>
+            <label class="spread-option" data-spread="celtic">
+              <input type="radio" name="spread" value="celtic">
+              <span class="spread-tile">
+                <svg class="spread-icon" viewBox="0 0 144 110" aria-hidden="true">
+                  <rect x="41" y="5" width="22" height="29" rx="2"/>
+                  <rect x="41" y="76" width="22" height="29" rx="2"/>
+                  <rect x="12" y="41" width="20" height="28" rx="2"/>
+                  <rect x="72" y="41" width="20" height="28" rx="2"/>
+                  <path d="M41 46V40a2 2 0 0 1 2-2h18a2 2 0 0 1 2 2v6 M41 64v6a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2v-6"/>
+                  <rect x="36" y="46" width="32" height="18" rx="2"/>
+                  <rect x="113" y="2" width="18" height="24" rx="2"/>
+                  <rect x="113" y="29" width="18" height="24" rx="2"/>
+                  <rect x="113" y="56" width="18" height="24" rx="2"/>
+                  <rect x="113" y="83" width="18" height="24" rx="2"/>
+                </svg>
+                <span class="spread-name">Celtic Cross</span>
+                <span class="card-count">10 cards</span>
+                <span class="spread-description">A deep and detailed look at your situation and its unfolding.</span>
+              </span>
+            </label>
+          </fieldset>
+          <div class="intention">
+            <label class="sr-only" for="question" data-i18n="intention">Set an intention for your reading (optional)</label>
+            <textarea id="question" name="question" rows="1" maxlength="300" dir="auto" data-i18n-placeholder="intentionPlaceholder" placeholder="Set an intention for your reading (optional)…"></textarea>
+            <label class="checkbox"><input id="reversals" type="checkbox" name="reversals"><span data-i18n="reversals">Include reversed cards</span></label>
+          </div>
+          <button class="button button-dark" type="submit" id="draw-button">Draw 1 card</button>
+        </form>
+      </section>
+    </div>
+    <section id="your-cards" class="result-section page-width" aria-labelledby="result-heading" hidden>
+      <h1 id="result-heading" tabindex="-1" data-i18n="cardsTitle">Your cards</h1>
+      <p id="result-spread" class="section-lead"></p>
+      <p id="result-question" class="result-question" dir="auto" hidden></p>
+      <ol id="card-layout" class="card-layout" aria-label="Cards in this spread" data-i18n-label="cardList"></ol>
+      <div class="divider" aria-hidden="true"><span>✦</span></div>
+      <section class="reading-paper" aria-labelledby="interpretation-heading">
+        <p class="card-count" data-i18n="ai">AI reading</p>
+        <h2 id="interpretation-heading" data-i18n="interpretation">What the cards bring into focus</h2>
+        <p id="model-note" data-i18n="modelNote">Your reading stays on this device. The first use downloads the AI model (about 160 MB).</p>
+        <div class="ai-actions">
+          <button class="button button-dark" id="read-button" type="button">Generate AI reading</button>
+          <button class="button text-button" id="cancel-button" type="button" data-i18n="cancel" hidden>Cancel</button>
+        </div>
+        <p class="status" id="reading-status" role="status"></p>
+        <progress id="model-progress" max="100" aria-label="AI model download" data-i18n-label="download" hidden></progress>
+        <div id="ai-result" dir="auto"></div>
+        <details class="meanings" id="meanings">
+          <summary data-i18n="meanings">Explore the card meanings</summary>
+          <dl id="card-meanings"></dl>
+        </details>
+      </section>
+      <button class="button button-outline" id="reset-button" type="button" data-i18n="reset">Start a new reading</button>
+    </section>
+  </main>
+  <footer>
+    <div class="page-width footer-inner">
+      <span data-i18n="brand">The Silver Grove</span>
+      <span data-i18n="footer">Tarot for reflection</span>
+      <button type="button" class="text-button deck-open" data-i18n="credits">Artwork &amp; credits</button>
+    </div>
+  </footer>
+  <dialog id="deck-dialog" aria-labelledby="deck-heading">
+    <form method="dialog"><button class="dialog-close" aria-label="Close deck information" data-i18n-label="closeAbout">×</button></form>
+    <h2 id="deck-heading" data-i18n="about">About the deck</h2>
+    <p data-i18n="deckIntro">Every reading uses the full 78-card Rider–Waite–Smith deck. Pamela Colman Smith illustrated the original cards, first published in 1909.</p>
+    <p data-i18n="publicDomain">The card faces are public-domain artwork. Each drawn card links to its own source scan.</p>
+    <p><a href="https://commons.wikimedia.org/wiki/File:RWS1909_-_00_Fool.jpeg" target="_blank" rel="noopener noreferrer" data-i18n="commons">View The Fool on Wikimedia Commons</a></p>
+    <p id="model-credit"><span data-i18n="aiUses">The AI uses </span><a href="https://huggingface.co/intfloat/multilingual-e5-small" target="_blank" rel="noopener noreferrer" lang="en" dir="ltr">Multilingual E5 Small</a><span data-i18n="aiAnd"> and </span><a href="https://huggingface.co/docs/transformers.js" target="_blank" rel="noopener noreferrer" lang="en" dir="ltr">Transformers.js</a><span data-i18n="aiExplainer">. It matches themes in your intention to traditional card meanings. Your intention and card draw stay on this device.</span></p>
+  </dialog>
+  <dialog id="card-dialog" aria-labelledby="detail-heading">
+    <form method="dialog"><button class="dialog-close" aria-label="Close card details" data-i18n-label="closeCard">×</button></form>
+    <p class="card-count" id="detail-position"></p>
+    <h2 id="detail-heading"></h2>
+    <div class="detail-body">
+      <img id="detail-image" src="./assets/tarot/tarot-major-18.webp" alt="">
+      <div><p id="detail-symbol"></p><p id="detail-keywords"></p><p><a id="detail-source" data-i18n="original" target="_blank" rel="noopener noreferrer">Original artwork</a></p></div>
+    </div>
+  </dialog>
+</body>
+</html>
