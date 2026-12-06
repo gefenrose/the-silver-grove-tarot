@@ -2,20 +2,20 @@ import { deck } from './deck.js';
 
 const scope = new URL(self.registration.scope);
 const cachePrefix = 'silver-grove-tarot:' + scope.pathname + ':';
-const cacheName = cachePrefix + 'v3';
+const cacheName = cachePrefix + 'v4';
 const indexUrl = new URL('index.html', scope).href;
 const precacheUrls = new Set([
   'index.html',
-  'styles.css',
-  'app.js',
+  'styles.css?v=4',
+  'app.js?v=4',
   'install.js',
   'manifest.webmanifest',
   'deck.js',
   'deck-he.js',
-  'locale.js',
-  'reading-content.js',
-  'reading-he.js',
-  'reading-worker.js',
+  'locale.js?v=4',
+  'reading-content.js?v=4',
+  'reading-he.js?v=4',
+  'reading-worker.js?v=4',
   'reflection-questions.js',
   'assets/sprig.svg',
   'assets/grove-silver.webp',

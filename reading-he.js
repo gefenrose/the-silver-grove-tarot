@@ -94,5 +94,5 @@ export function makeHebrewReading(kind, cards, lens) {
       '. הקלף ' + cardName(cards[9]) + ' מציע לבחון נושאים של ' + themes(cards[9]) + ' ככיוון אפשרי להתפתחות.');
   }
   paragraphs.push(lens.opening);
-  return paragraphs;
+  return { paragraphs };
 }

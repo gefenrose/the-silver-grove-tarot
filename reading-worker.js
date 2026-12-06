@@ -1,6 +1,6 @@
 import { env, pipeline } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/transformers.min.js';
-import { lenses } from './reading-content.js';
-import { hebrewLenses } from './reading-he.js';
+import { lenses } from './reading-content.js?v=4';
+import { hebrewLenses } from './reading-he.js?v=4';
 
 const model = 'Xenova/multilingual-e5-small';
 const revision = '761b726dd34fb83930e26aab4e9ac3899aa1fa78';

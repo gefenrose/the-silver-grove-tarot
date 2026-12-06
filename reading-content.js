@@ -94,5 +94,5 @@ export function makeReading(kind, cards, lens) {
       '. Consider ' + themes(cards[9]) + ' as one possible outcome suggested by ' + cardName(cards[9]) + '.');
   }
   paragraphs.push(lens.opening);
-  return paragraphs;
+  return { paragraphs };
 }

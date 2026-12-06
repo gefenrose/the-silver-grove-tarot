@@ -1,9 +1,9 @@
 import { deck } from './deck.js';
 
 import { localizeCard } from './deck-he.js';
-import { spreads, translations } from './locale.js';
-import { lenses, generalLens, makeReading } from './reading-content.js';
-import { hebrewLenses, hebrewGeneralLens, makeHebrewReading } from './reading-he.js';
+import { spreads, translations } from './locale.js?v=4';
+import { lenses, generalLens, makeReading } from './reading-content.js?v=4';
+import { hebrewLenses, hebrewGeneralLens, makeHebrewReading } from './reading-he.js?v=4';
 import { localizeQuestion, selectQuestions } from './reflection-questions.js';
 
 const byId = id => document.getElementById(id);
@@ -145,7 +145,7 @@ function updateDrawLabels(cards) {
 
 function renderReading(cards) {
   const { lensIndex, emphasis, questions } = readingSelection;
-  const paragraphs = language === 'he'
+  const { paragraphs } = language === 'he'
     ? makeHebrewReading(draw.key, cards, hebrewLenses[lensIndex] ?? hebrewGeneralLens)
     : makeReading(draw.key, cards, lenses[lensIndex] ?? generalLens);
   const list = element('ul', 'reflection-questions');
@@ -320,7 +320,7 @@ function startReading() {
   cancelButton.hidden = false;
   try {
     if (!worker) {
-      worker = new Worker(new URL('./reading-worker.js', import.meta.url), { type: 'module' });
+      worker = new Worker(new URL('./reading-worker.js?v=4', import.meta.url), { type: 'module' });
       worker.onmessage = handleWorkerMessage;
       worker.onerror = handleWorkerError;
       worker.onmessageerror = handleWorkerError;
