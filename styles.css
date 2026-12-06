@@ -321,6 +321,8 @@ textarea::placeholder { color: #56574d; font-style: italic; opacity: 1; }
 footer { background: var(--ink); color: var(--white); }
 .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding-block: 21px; gap: 14px 24px; font-size: 1.1rem; }
 .footer-inner > :first-child { font-variant: small-caps; font-size: 1.25rem; }
+.footer-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; }
+.footer-actions button { min-block-size: 44px; }
 dialog {
   position: fixed;
   width: min(90%, 570px);
@@ -336,6 +338,8 @@ dialog::backdrop { background: #0b1a14aa; }
 dialog h2 { font-size: 2.7rem; line-height: 1.05; padding-inline-end: 30px; }
 dialog p { font-size: 1.19rem; margin-top: 12px; }
 dialog .card-count { margin: 0 0 5px; font-size: .9rem; }
+.install-platform { margin: 18px 0 0; font-weight: 600; }
+.install-platform + p { margin-top: 4px; }
 .dialog-close { width: 44px; height: 44px; position: absolute; inset-inline-end: 8px; top: 8px; border: 0; background: transparent; font-size: 2rem; line-height: 1; }
 .detail-body { display: flex; align-items: flex-start; gap: 21px; margin-top: 16px; }
 .detail-body img { width: min(34%, 145px); border-radius: 5px; }

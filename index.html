@@ -5,11 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#14271f">
   <meta name="description" content="Draw from the Rider–Waite–Smith tarot deck and explore your spread with a private, AI-guided reading.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="The Silver Grove">
   <title>The Silver Grove | Tarot Readings</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png">
   <link rel="icon" type="image/svg+xml" href="./assets/sprig.svg">
   <link rel="preload" href="./assets/eb-garamond-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./app.js"></script>
+  <script type="module" src="./install.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -131,9 +137,20 @@
     <div class="page-width footer-inner">
       <span data-i18n="brand">The Silver Grove</span>
       <span data-i18n="footer">Tarot for reflection</span>
-      <button type="button" class="text-button deck-open" data-i18n="credits">Artwork &amp; credits</button>
+      <div class="footer-actions">
+        <button type="button" class="text-button" id="install-button" data-i18n="installApp" hidden>Install app</button>
+        <button type="button" class="text-button deck-open" data-i18n="credits">Artwork &amp; credits</button>
+      </div>
     </div>
   </footer>
+  <dialog id="install-dialog" aria-labelledby="install-heading">
+    <form method="dialog"><button class="dialog-close" aria-label="Close installation help" data-i18n-label="closeInstall">×</button></form>
+    <h2 id="install-heading" data-i18n="installTitle">Add to your home screen</h2>
+    <h3 class="install-platform" data-i18n="installIOS">iPhone and iPad</h3>
+    <p data-i18n="installIOSInstructions">In Safari, tap Share, then Add to Home Screen. Turn on Open as Web App if shown, then tap Add.</p>
+    <h3 class="install-platform" data-i18n="installAndroid">Android</h3>
+    <p data-i18n="installAndroidInstructions">In Chrome, open the three-dot menu and choose Install and create shortcut or Add to Home screen. Tap Install.</p>
+  </dialog>
   <dialog id="deck-dialog" aria-labelledby="deck-heading">
     <form method="dialog"><button class="dialog-close" aria-label="Close deck information" data-i18n-label="closeAbout">×</button></form>
     <h2 id="deck-heading" data-i18n="about">About the deck</h2>
