@@ -2,7 +2,7 @@ import { deck } from './deck.js';
 
 const scope = new URL(self.registration.scope);
 const cachePrefix = 'silver-grove-tarot:' + scope.pathname + ':';
-const cacheName = cachePrefix + 'v1';
+const cacheName = cachePrefix + 'v2';
 const indexUrl = new URL('index.html', scope).href;
 const precacheUrls = new Set([
   'index.html',
@@ -22,10 +22,11 @@ const precacheUrls = new Set([
   'assets/eb-garamond-normal.woff2',
   'assets/eb-garamond-italic.woff2',
   'assets/frank-ruhl-libre-hebrew.woff2',
-  'assets/icons/apple-touch-icon.png',
-  'assets/icons/icon-192.png',
-  'assets/icons/icon-512.png',
-  'assets/icons/icon-maskable-512.png',
+  'assets/icons/apple-touch-icon.png?v=2',
+  'assets/icons/tarot-favicon-32.png',
+  'assets/icons/icon-192.png?v=2',
+  'assets/icons/icon-512.png?v=2',
+  'assets/icons/icon-maskable-512.png?v=2',
   ...deck.map(card => 'assets/tarot/' + card.id + '.webp'),
 ].map(path => new URL(path, scope).href));
 
