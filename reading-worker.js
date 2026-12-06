@@ -50,14 +50,16 @@ self.addEventListener('message', async ({ data }) => {
     const { question, meanings, inputLanguage } = data;
     await loadModel();
     self.postMessage({ type: 'generating' });
-    if (!lensVectors.has(inputLanguage)) {
-      lensVectors.set(inputLanguage, await vectors(signals[inputLanguage].map(lens => lens.signal)));
-    }
-
     const focus = question || meanings.join('. ');
     const [target, ...cardVectors] = await vectors([focus, ...meanings]);
-    const lensMatch = closest(target, lensVectors.get(inputLanguage));
-    const lensIndex = lensMatch.score >= (question ? 0.77 : 0.82) ? lensMatch.index : -1;
+    let lensIndex = -1;
+    if (question) {
+      if (!lensVectors.has(inputLanguage)) {
+        lensVectors.set(inputLanguage, await vectors(signals[inputLanguage].map(lens => lens.signal)));
+      }
+      const lensMatch = closest(target, lensVectors.get(inputLanguage));
+      if (lensMatch.score >= 0.77) lensIndex = lensMatch.index;
+    }
     const emphasis = closest(target, cardVectors).index;
     self.postMessage({ type: 'complete', selection: { lensIndex, emphasis } });
   } catch (error) {

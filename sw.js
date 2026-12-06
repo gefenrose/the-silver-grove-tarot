@@ -2,7 +2,7 @@ import { deck } from './deck.js';
 
 const scope = new URL(self.registration.scope);
 const cachePrefix = 'silver-grove-tarot:' + scope.pathname + ':';
-const cacheName = cachePrefix + 'v2';
+const cacheName = cachePrefix + 'v3';
 const indexUrl = new URL('index.html', scope).href;
 const precacheUrls = new Set([
   'index.html',
@@ -16,6 +16,7 @@ const precacheUrls = new Set([
   'reading-content.js',
   'reading-he.js',
   'reading-worker.js',
+  'reflection-questions.js',
   'assets/sprig.svg',
   'assets/grove-silver.webp',
   'assets/card-back-silver.webp',

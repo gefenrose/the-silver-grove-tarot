@@ -4,6 +4,7 @@ import { localizeCard } from './deck-he.js';
 import { spreads, translations } from './locale.js';
 import { lenses, generalLens, makeReading } from './reading-content.js';
 import { hebrewLenses, hebrewGeneralLens, makeHebrewReading } from './reading-he.js';
+import { localizeQuestion, selectQuestions } from './reflection-questions.js';
 
 const byId = id => document.getElementById(id);
 const form = byId('spread-form');
@@ -143,14 +144,16 @@ function updateDrawLabels(cards) {
 }
 
 function renderReading(cards) {
-  const { lensIndex, emphasis } = readingSelection;
-  const reading = language === 'he'
-    ? makeHebrewReading(draw.key, cards, hebrewLenses[lensIndex] ?? hebrewGeneralLens, emphasis)
-    : makeReading(draw.key, cards, lenses[lensIndex] ?? generalLens, emphasis);
+  const { lensIndex, emphasis, questions } = readingSelection;
+  const paragraphs = language === 'he'
+    ? makeHebrewReading(draw.key, cards, hebrewLenses[lensIndex] ?? hebrewGeneralLens)
+    : makeReading(draw.key, cards, lenses[lensIndex] ?? generalLens);
+  const list = element('ul', 'reflection-questions');
+  list.append(...questions.map(pair => element('li', '', localizeQuestion(pair, language, cards, emphasis))));
   interpretation.replaceChildren(
-    ...reading.paragraphs.map(text => element('p', '', text)),
+    ...paragraphs.map(text => element('p', '', text)),
     element('h3', 'reflection-label', copy('reflection')),
-    element('p', 'reflection-question', reading.question),
+    list,
   );
 }
 
@@ -288,7 +291,10 @@ function handleWorkerMessage({ data }) {
       status.classList.add('sr-only');
       readButton.hidden = true;
       modelNote.hidden = true;
-      readingSelection = data.selection;
+      readingSelection = {
+        ...data.selection,
+        questions: selectQuestions(draw.key, data.selection.lensIndex),
+      };
       renderReading(displayCards());
       break;
     case 'error':
