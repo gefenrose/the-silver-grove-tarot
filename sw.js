@@ -2,11 +2,11 @@ import { deck } from './deck.js';
 
 const scope = new URL(self.registration.scope);
 const cachePrefix = 'silver-grove-tarot:' + scope.pathname + ':';
-const cacheName = cachePrefix + 'v10';
+const cacheName = cachePrefix + 'v11';
 const indexUrl = new URL('index.html', scope).href;
 const precacheUrls = new Set([
   'index.html',
-  'styles.css?v=10',
+  'styles.css?v=11',
   'app.js?v=8',
   'install.js',
   'manifest.webmanifest',
@@ -23,6 +23,7 @@ const precacheUrls = new Set([
   'assets/sprig.svg',
   'assets/grove-silver.webp',
   'assets/card-back-silver.webp',
+  'assets/hero-moon.webp',
   'assets/eb-garamond-normal.woff2',
   'assets/eb-garamond-italic.woff2',
   'assets/frank-ruhl-libre-hebrew.woff2',

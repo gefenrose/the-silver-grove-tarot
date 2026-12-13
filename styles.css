@@ -806,3 +806,21 @@ dialog { border: 0; border-radius: 22px; background: var(--paper-light); box-sha
 }
 /* The hero photo has thin light strips at its top and bottom edges: keep them out of view */
 .hero::before { inset: -5% 0; }
+
+/* Hero cards keep their true proportions: no stretching and no uneven frame */
+.hero-deck img { object-fit: cover; }
+.hero-deck .fan-face {
+  width: auto;
+  height: 92%;
+  aspect-ratio: 476 / 860;
+  padding: 0;
+  background: none;
+  border-radius: 4.5% / 2.5%;
+  box-shadow: 0 0 0 4px #d3dcdc, 0 22px 44px #000a;
+}
+.hero-deck .fan-back { width: auto; height: 82%; aspect-ratio: 195 / 325; border-radius: 6%; }
+.hero-deck .fan-left { transform: translate(-118%, -47%) rotate(-15deg); }
+.hero-deck .fan-right { transform: translate(18%, -47%) rotate(15deg); }
+@media (max-width: 720px) {
+  .hero-deck .fan-face { box-shadow: 0 0 0 3px #d3dcdc, 0 14px 30px #000a; }
+}
