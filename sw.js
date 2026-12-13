@@ -2,11 +2,11 @@ import { deck } from './deck.js';
 
 const scope = new URL(self.registration.scope);
 const cachePrefix = 'silver-grove-tarot:' + scope.pathname + ':';
-const cacheName = cachePrefix + 'v12';
+const cacheName = cachePrefix + 'v13';
 const indexUrl = new URL('index.html', scope).href;
 const precacheUrls = new Set([
   'index.html',
-  'styles.css?v=12',
+  'styles.css?v=13',
   'app.js?v=8',
   'install.js',
   'manifest.webmanifest',
@@ -20,18 +20,18 @@ const precacheUrls = new Set([
   'reading-cards-he.js',
   'reading-worker.js?v=4',
   'reflection-questions.js?v=5',
-  'assets/sprig.svg',
+  'assets/grove.svg',
   'assets/grove-silver.webp',
   'assets/card-back-silver.webp',
   'assets/hero-moon.webp',
   'assets/eb-garamond-normal.woff2',
   'assets/eb-garamond-italic.woff2',
   'assets/frank-ruhl-libre-hebrew.woff2',
-  'assets/icons/apple-touch-icon.png?v=2',
-  'assets/icons/tarot-favicon-32.png',
-  'assets/icons/icon-192.png?v=2',
-  'assets/icons/icon-512.png?v=2',
-  'assets/icons/icon-maskable-512.png?v=2',
+  'assets/icons/apple-touch-icon.png?v=3',
+  'assets/icons/tarot-favicon-32.png?v=3',
+  'assets/icons/icon-192.png?v=3',
+  'assets/icons/icon-512.png?v=3',
+  'assets/icons/icon-maskable-512.png?v=3',
   ...deck.map(card => 'assets/tarot/' + card.id + '.webp'),
 ].map(path => new URL(path, scope).href));
 
