@@ -193,7 +193,7 @@ textarea::placeholder { color: #56574d; font-style: italic; opacity: 1; }
   position: relative;
   display: block;
   width: 100%;
-  aspect-ratio: .59;
+  aspect-ratio: 460 / 830;
   perspective: 790px;
   transition: transform 240ms var(--ease);
 }
@@ -220,7 +220,7 @@ textarea::placeholder { color: #56574d; font-style: italic; opacity: 1; }
 .orientation { display: block; font-size: .96rem; color: var(--muted); font-style: italic; }
 .card-layout.celtic {
   --card-width: clamp(75px, 10vw, 112px);
-  --card-height: calc(var(--card-width) / .59);
+  --card-height: calc(var(--card-width) * 830 / 460);
   --position-space: 2.4rem;
   display: grid;
   max-width: 780px;
@@ -660,7 +660,7 @@ button, a, label { -webkit-tap-highlight-color: transparent; }
     translate: none;
     width: 100%;
     height: auto;
-    aspect-ratio: .59;
+    aspect-ratio: 460 / 830;
   }
   .card-layout.celtic .drawn:nth-child(2) .card-turn { inset: 0; width: auto; height: auto; translate: none; rotate: none; }
   .card-layout.celtic .drawn:nth-child(-n+2) .card-label { margin-top: 8px; }
@@ -823,4 +823,13 @@ dialog { border: 0; border-radius: 22px; background: var(--paper-light); box-sha
 .hero-deck .fan-right { transform: translate(18%, -47%) rotate(15deg); }
 @media (max-width: 720px) {
   .hero-deck .fan-face { box-shadow: 0 0 0 3px #d3dcdc, 0 14px 30px #000a; }
+}
+
+/* Phone header: keep the English wordmark from running into the menu */
+@media (max-width: 720px) {
+  .masthead-inner { gap: 12px; }
+  .wordmark { min-width: 0; flex-shrink: 1; }
+  .masthead nav { flex-shrink: 0; }
+  html[lang="en"] .wordmark span { font-size: clamp(.86rem, 3.6vw, 1.12rem); letter-spacing: .02em; }
+  html[lang="en"] .masthead nav { gap: 12px; font-size: clamp(.92rem, 3.7vw, 1.08rem); }
 }
