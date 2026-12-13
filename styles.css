@@ -804,3 +804,5 @@ dialog { border: 0; border-radius: 22px; background: var(--paper-light); box-sha
   .spread-section h2::before, .result-section h1::before { font-size: .38em; }
   .reading-paper { border-radius: 18px; }
 }
+/* The hero photo has thin light strips at its top and bottom edges: keep them out of view */
+.hero::before { inset: -5% 0; }
