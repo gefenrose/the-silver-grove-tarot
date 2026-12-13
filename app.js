@@ -1,9 +1,10 @@
 import { deck } from './deck.js';
 
 import { localizeCard } from './deck-he.js';
-import { spreads, translations } from './locale.js?v=6';
-import { lenses, generalLens, makeReading } from './reading-content.js?v=4';
-import { hebrewLenses, hebrewGeneralLens, makeHebrewReading } from './reading-he.js?v=4';
+import { spreads, translations } from './locale.js?v=7';
+import { lenses, generalLens } from './reading-content.js?v=4';
+import { hebrewLenses, hebrewGeneralLens } from './reading-he.js?v=4';
+import { composeReading } from './reading-compose.js?v=1';
 import { localizeQuestion, selectQuestions } from './reflection-questions.js?v=5';
 
 const byId = id => document.getElementById(id);
@@ -144,10 +145,18 @@ function updateDrawLabels(cards) {
 }
 
 function renderReading(cards) {
-  const { lensIndex, question } = readingSelection;
-  const { paragraphs } = language === 'he'
-    ? makeHebrewReading(draw.key, cards, hebrewLenses[lensIndex] ?? hebrewGeneralLens)
-    : makeReading(draw.key, cards, lenses[lensIndex] ?? generalLens);
+  const { lensIndex, emphasis, seed, question } = readingSelection;
+  const lens = language === 'he' ? hebrewLenses[lensIndex] ?? hebrewGeneralLens : lenses[lensIndex] ?? generalLens;
+  const { paragraphs } = composeReading({
+    kind: draw.key,
+    cards,
+    lensIndex,
+    emphasis,
+    question: draw.question,
+    language,
+    lensOpening: lens.opening,
+    seed,
+  });
   interpretation.replaceChildren(
     ...paragraphs.map(text => element('p', '', text)),
     element('h3', 'reflection-label', copy('reflection')),
@@ -296,6 +305,8 @@ function handleWorkerMessage({ data }) {
       modelNote.hidden = true;
       readingSelection = {
         lensIndex: data.selection.lensIndex,
+        emphasis: data.selection.emphasis,
+        seed: Math.floor(Math.random() * 2 ** 32),
         question: selectQuestions(draw.key, data.selection.lensIndex)[0],
       };
       renderReading(displayCards());
@@ -311,7 +322,16 @@ function handleWorkerError() {
   setIdle('failed');
   readButtonKey = 'retry';
   readButton.textContent = copy(readButtonKey);
-  byId('meanings').open = true;
+  if (draw) {
+    // Without the model, still offer a full reading of the cards, without topic matching.
+    readingSelection = {
+      lensIndex: -1,
+      emphasis: -1,
+      seed: Math.floor(Math.random() * 2 ** 32),
+      question: selectQuestions(draw.key, -1)[0],
+    };
+    renderReading(displayCards());
+  }
 }
 
 const downloadDialog = byId('download-dialog');
