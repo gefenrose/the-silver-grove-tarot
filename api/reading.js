@@ -104,7 +104,8 @@ export async function POST(request) {
     providerOptions: {
       gateway: { zeroDataRetention: true, tags: ['silver-grove-reading'] },
     },
-    onError: ({ error }) => console.error('Silver Grove reading:', error?.name ?? 'Error'),
+    onError: ({ error }) => console.error('Silver Grove reading:', error?.name ?? 'Error',
+      error?.statusCode ?? '', error?.type ?? '', String(error?.message ?? '').slice(0, 300)),
   });
 
   return result.toTextStreamResponse({
