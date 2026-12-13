@@ -13,8 +13,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png?v=2">
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/tarot-favicon-32.png">
   <link rel="preload" href="./assets/eb-garamond-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=5">
-  <script type="module" src="./app.js?v=5"></script>
+  <link rel="stylesheet" href="./styles.css?v=6">
+  <script type="module" src="./app.js?v=6"></script>
   <script type="module" src="./install.js"></script>
 </head>
 <body>
@@ -158,6 +158,16 @@
     <p data-i18n="publicDomain">The card faces are public-domain artwork. Each drawn card links to its own source scan.</p>
     <p><a href="https://commons.wikimedia.org/wiki/File:RWS1909_-_00_Fool.jpeg" target="_blank" rel="noopener noreferrer" data-i18n="commons">View The Fool on Wikimedia Commons</a></p>
     <p id="model-credit"><span data-i18n="aiUses">The AI uses </span><a href="https://huggingface.co/intfloat/multilingual-e5-small" target="_blank" rel="noopener noreferrer" lang="en" dir="ltr">Multilingual E5 Small</a><span data-i18n="aiAnd"> and </span><a href="https://huggingface.co/docs/transformers.js" target="_blank" rel="noopener noreferrer" lang="en" dir="ltr">Transformers.js</a><span data-i18n="aiExplainer">. It matches themes in your intention to traditional card meanings. Your intention and card draw stay on this device.</span></p>
+  </dialog>
+  <dialog id="download-dialog" aria-labelledby="download-heading">
+    <form method="dialog">
+      <h2 id="download-heading" data-i18n="downloadTitle">Download the AI model?</h2>
+      <p data-i18n="downloadText">The first reading downloads about 160 MB to this device.</p>
+      <div class="dialog-actions">
+        <button class="button button-dark" value="confirm" data-i18n="downloadConfirm">Download and read</button>
+        <button class="button button-outline" value="cancel" data-i18n="downloadLater">Not now</button>
+      </div>
+    </form>
   </dialog>
   <dialog id="card-dialog" aria-labelledby="detail-heading">
     <form method="dialog"><button class="dialog-close" aria-label="Close card details" data-i18n-label="closeCard">×</button></form>

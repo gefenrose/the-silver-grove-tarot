@@ -1,7 +1,7 @@
 import { deck } from './deck.js';
 
 import { localizeCard } from './deck-he.js';
-import { spreads, translations } from './locale.js?v=5';
+import { spreads, translations } from './locale.js?v=6';
 import { lenses, generalLens, makeReading } from './reading-content.js?v=4';
 import { hebrewLenses, hebrewGeneralLens, makeHebrewReading } from './reading-he.js?v=4';
 import { localizeQuestion, selectQuestions } from './reflection-questions.js?v=5';
@@ -286,6 +286,11 @@ function handleWorkerMessage({ data }) {
       break;
     case 'complete':
       setIdle('ready');
+      try {
+        localStorage.setItem(modelReadyKey, 'yes');
+      } catch {
+        // The cache check still finds the stored model.
+      }
       status.classList.add('sr-only');
       readButton.hidden = true;
       modelNote.hidden = true;
@@ -308,6 +313,37 @@ function handleWorkerError() {
   readButton.textContent = copy(readButtonKey);
   byId('meanings').open = true;
 }
+
+const downloadDialog = byId('download-dialog');
+const modelReadyKey = 'silver-grove-model-ready';
+
+async function modelIsStored() {
+  try {
+    if (localStorage.getItem(modelReadyKey) === 'yes') return true;
+  } catch {
+    // Fall through to the cache check.
+  }
+  try {
+    return 'caches' in self && await caches.has('transformers-cache');
+  } catch {
+    return false;
+  }
+}
+
+async function requestReading() {
+  if (!draw || busy) return;
+  if (worker || await modelIsStored()) {
+    startReading();
+    return;
+  }
+  downloadDialog.returnValue = '';
+  downloadDialog.showModal();
+}
+
+downloadDialog.addEventListener('close', () => {
+  if (downloadDialog.returnValue === 'confirm') startReading();
+  else readButton.focus();
+});
 
 function startReading() {
   if (!draw || busy) return;
@@ -346,7 +382,7 @@ form.addEventListener('submit', event => {
 });
 
 byId('reset-button').addEventListener('click', () => reset());
-readButton.addEventListener('click', startReading);
+readButton.addEventListener('click', requestReading);
 cancelButton.addEventListener('click', () => {
   stopWorker();
   setIdle('canceled');

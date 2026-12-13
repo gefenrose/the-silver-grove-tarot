@@ -436,3 +436,165 @@ html[lang="he"] .language-toggle span { font-family: Garamond, Georgia, serif; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
 }
+
+.dialog-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+#download-dialog h2 { padding-inline-end: 0; font-size: 2.2rem; }
+
+/* ---------- Phone-first refinements ---------- */
+html { -webkit-text-size-adjust: 100%; }
+button, a, label { -webkit-tap-highlight-color: transparent; }
+
+@media (max-width: 720px) {
+  /* Header: one calm row, larger tap targets */
+  .masthead-inner { width: 92%; min-height: 58px; flex-direction: row; justify-content: space-between; padding-block: 6px; gap: 10px; }
+  .wordmark { gap: 8px; min-height: 44px; }
+  .wordmark img { width: 28px; }
+  .wordmark span { font-size: 1.12rem; }
+  .masthead nav { gap: 14px; font-size: 1.08rem; }
+  .masthead nav :is(a, button) { min-height: 44px; display: inline-flex; align-items: center; }
+  #reading-link { display: none; }
+  .masthead .language-toggle { min-height: 30px; padding-inline-start: 14px; }
+
+  /* Hero: shorter, so the spreads appear sooner */
+  .hero-copy { padding-top: 26px; }
+  .hero h1, html[lang="he"] .hero h1 { font-size: clamp(2.5rem, 11vw, 3.1rem); line-height: 1.05; }
+  .hero p { font-size: 1.15rem; line-height: 1.35; }
+  .hero .button { min-height: 52px; font-size: 1.25rem; padding-inline: 1.6em; }
+  .hero-deck { width: 230px; height: 160px; margin: 8px 0 10px; }
+
+  /* Spreads: a clear one-column list, like radio rows */
+  .spread-section { padding: 28px 0 32px; }
+  .spread-section h2, .result-section h1 { font-size: clamp(2.3rem, 10vw, 2.9rem); }
+  .section-lead { font-size: 1.18rem; line-height: 1.35; margin-top: 8px; }
+  .spreads { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 20px; }
+  .spread-tile {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    grid-template-areas: "icon name" "icon count" "icon desc";
+    align-items: center;
+    column-gap: 14px;
+    padding: 14px 46px 14px 14px;
+    padding-inline: 14px 46px;
+    text-align: start;
+    border-radius: 10px;
+    position: relative;
+  }
+  .spread-option:hover .spread-tile { transform: none; }
+  .spread-icon { grid-area: icon; width: 64px; max-width: none; height: 50px; margin: 0; align-self: center; }
+  .spread-name { grid-area: name; font-size: 1.35rem; }
+  .spread-tile .card-count { grid-area: count; margin-top: 3px; font-size: .82rem; letter-spacing: .08em; color: var(--silver-dark); }
+  .spread-description { grid-area: desc; margin-top: 5px; max-width: none; font-size: 1.08rem; line-height: 1.3; }
+  html[lang="he"] .spread-description { max-width: none; }
+  /* Radio indicator */
+  .spread-tile::after {
+    content: "";
+    position: absolute;
+    inset-inline-end: 14px;
+    top: 50%;
+    width: 22px;
+    height: 22px;
+    translate: 0 -50%;
+    border: 1.5px solid var(--border);
+    border-radius: 50%;
+    background: var(--paper-light);
+  }
+  .spread-option input:checked + .spread-tile::after {
+    border: 6px solid var(--ink);
+    background: var(--white);
+  }
+
+  /* Intention + options */
+  .intention { margin: 22px auto 18px; gap: 10px; }
+  .intention textarea { min-height: 84px; padding: 12px 14px; border-radius: 10px; font-size: 1.15rem; line-height: 1.35; }
+  .checkbox { min-height: 44px; gap: 12px; font-size: 1.15rem; }
+  .checkbox input { width: 22px; height: 22px; }
+
+  /* The draw button stays in reach while choosing */
+  #draw-button {
+    position: sticky;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 2;
+    width: 100%;
+    min-height: 56px;
+    border-radius: 10px;
+    box-shadow: 0 8px 22px #14271f40;
+  }
+
+  /* Results: bigger cards and readable labels */
+  .result-section { padding: 24px 0 40px; }
+  .result-question { font-size: 1.15rem; }
+  .card-layout { gap: 10px; margin-top: 22px; align-items: flex-start; }
+  .drawn { width: calc((100% - 20px) / 3); }
+  .card-layout.daily .drawn { width: min(62vw, 240px); }
+  .card-position { font-size: .8rem; letter-spacing: .06em; min-height: 2.5em; display: flex; align-items: flex-end; justify-content: center; }
+  .card-label { font-size: 1.12rem; line-height: 1.15; margin-top: 8px; }
+  .card-layout.daily .card-label { font-size: 1.45rem; }
+  .card-inspect:hover .card-art { transform: none; }
+
+  .reading-paper { padding: 22px 18px; border-radius: 10px; }
+  .reading-paper h2 { font-size: 1.95rem; }
+  .reading-paper p, .reading-paper dl { font-size: 1.15rem; line-height: 1.5; }
+  .ai-actions .button, #reset-button, .dialog-actions .button { width: 100%; border-radius: 10px; }
+  .meanings summary { min-height: 44px; display: flex; align-items: center; gap: 8px; list-style-position: inside; }
+  #reset-button { margin-top: 4px; }
+
+  /* Footer */
+  .footer-inner { justify-content: center; text-align: center; }
+  .footer-actions { justify-content: center; }
+
+  /* Card details: stacked, with a large image */
+  dialog { width: min(94%, 520px); max-height: 90dvh; overflow-y: auto; padding: 24px 20px; border-radius: 12px; }
+  dialog h2 { font-size: 2rem; }
+  .detail-body { flex-direction: column; align-items: center; text-align: center; gap: 14px; }
+  .detail-body img { width: min(62%, 230px); border-radius: 8px; }
+  .detail-body p { font-size: 1.15rem; line-height: 1.45; }
+}
+
+/* Celtic Cross on phones: a numbered grid of readable cards, in reading order */
+@media (max-width: 600px) {
+  .card-layout.celtic {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas: none;
+    gap: 18px 10px;
+    max-width: none;
+    counter-reset: celtic;
+  }
+  .card-layout.celtic .drawn,
+  .card-layout.celtic .drawn:nth-child(n) {
+    grid-area: auto;
+    width: 100%;
+    margin: 0;
+    pointer-events: auto;
+    counter-increment: celtic;
+    z-index: auto;
+  }
+  .card-layout.celtic .drawn > .card-position { min-height: 2.5em; display: flex; place-items: initial; align-items: flex-end; justify-content: center; margin-bottom: 8px; }
+  .card-layout.celtic .card-position::before { content: counter(celtic) ". "; white-space: pre; }
+  .card-layout.celtic .drawn:nth-child(-n+2) .card-inspect { display: flex; flex-direction: column; padding: 0; }
+  .card-layout.celtic .drawn:nth-child(-n+2) .cross-caption { display: contents; }
+  .card-layout.celtic .drawn:nth-child(-n+2) .card-position { order: -1; margin-bottom: 8px; min-height: 2.5em; display: flex; place-items: initial; align-items: flex-end; justify-content: center; }
+  .card-layout.celtic .drawn:last-child { grid-column: 2; }
+  .card-layout.celtic .drawn:nth-child(-n+2) .card-art,
+  .card-layout.celtic .drawn:nth-child(2) .card-art {
+    position: relative;
+    top: auto;
+    left: auto;
+    translate: none;
+    width: 100%;
+    height: auto;
+    aspect-ratio: .59;
+  }
+  .card-layout.celtic .drawn:nth-child(2) .card-turn { inset: 0; width: auto; height: auto; translate: none; rotate: none; }
+  .card-layout.celtic .drawn:nth-child(-n+2) .card-label { margin-top: 8px; }
+  .celtic .card-label { font-size: 1.05rem; }
+}
+
+@media (max-width: 350px) {
+  .masthead-inner { flex-direction: column; justify-content: center; gap: 0; padding-block: 6px; }
+  .wordmark span { font-size: 1rem; }
+  .masthead nav { font-size: 1rem; }
+  .spread-tile { grid-template-columns: 50px minmax(0, 1fr); column-gap: 10px; }
+  .spread-icon { width: 50px; height: 40px; }
+}
