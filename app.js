@@ -1,7 +1,7 @@
 import { deck } from './deck.js';
 
 import { localizeCard } from './deck-he.js';
-import { spreads, translations } from './locale.js?v=6';
+import { spreads, translations } from './locale.js?v=7';
 import { lenses, generalLens, makeReading } from './reading-content.js?v=4';
 import { hebrewLenses, hebrewGeneralLens, makeHebrewReading } from './reading-he.js?v=4';
 import { localizeQuestion, selectQuestions } from './reflection-questions.js?v=5';
@@ -14,7 +14,6 @@ const layout = byId('card-layout');
 const cardDialog = byId('card-dialog');
 const deckDialog = byId('deck-dialog');
 const status = byId('reading-status');
-const progress = byId('model-progress');
 const readButton = byId('read-button');
 const cancelButton = byId('cancel-button');
 const interpretation = byId('ai-result');
@@ -38,10 +37,11 @@ let language = initialLanguage();
 let statusKey = '';
 let readButtonKey = 'generate';
 let readingSelection;
+let aiReading;
 const copy = key => translations[language][key];
 
 let draw;
-let worker;
+let controller;
 let timer;
 let busy = false;
 
@@ -155,6 +155,38 @@ function renderReading(cards) {
   );
 }
 
+function renderAiReading(text, done) {
+  const paragraphs = text.split(/\n\s*\n/).map(part => part.trim()).filter(Boolean);
+  const closing = done && paragraphs.length > 1 && paragraphs.at(-1).endsWith('?') ? paragraphs.pop() : null;
+  interpretation.lang = aiReading.language;
+  interpretation.dir = aiReading.language === 'he' ? 'rtl' : 'ltr';
+  const existing = Array.from(interpretation.children);
+  if (existing.some(node => node.tagName !== 'P' || node.classList.contains('reflection-question'))) {
+    interpretation.replaceChildren();
+    existing.length = 0;
+  }
+  // Update paragraphs in place so streamed text does not restart their entrance animation.
+  paragraphs.forEach((part, index) => {
+    if (existing[index]) {
+      if (existing[index].textContent !== part) existing[index].textContent = part;
+    } else {
+      interpretation.append(element('p', '', part));
+    }
+  });
+  existing.slice(paragraphs.length).forEach(node => node.remove());
+  if (closing) {
+    interpretation.append(element('h3', 'reflection-label', translations[aiReading.language].reflection), element('p', 'reflection-question', closing));
+  }
+}
+
+function showFallbackReading() {
+  aiReading = undefined;
+  interpretation.removeAttribute('lang');
+  interpretation.dir = 'auto';
+  readingSelection = { lensIndex: -1, question: selectQuestions(draw.key, -1)[0] };
+  renderReading(displayCards());
+}
+
 function showDraw(key, question, reversals) {
   draw = { key, cards: pickCards(spreads[key][language][2].length, reversals), question };
   const cards = displayCards();
@@ -213,7 +245,8 @@ function setLanguage(next, persist = false) {
   if (draw) {
     const cards = displayCards();
     updateDrawLabels(cards);
-    if (readingSelection) renderReading(cards);
+    if (readingSelection && !aiReading) renderReading(cards);
+    if (aiReading?.done) renderAiReading(aiReading.text, true);
   }
 
   if (persist) {
@@ -239,21 +272,21 @@ function setIdle(key = '') {
   busy = false;
   setStatus(key);
   status.classList.remove('sr-only');
-  progress.hidden = true;
   readButton.disabled = false;
   cancelButton.hidden = true;
 }
 
-function stopWorker() {
-  worker?.terminate();
-  worker = undefined;
+function stopReading() {
+  controller?.abort();
+  controller = undefined;
 }
 
 function reset(destination = 'spread-heading') {
-  if (busy) stopWorker();
+  if (busy) stopReading();
   setIdle();
   draw = undefined;
   readingSelection = undefined;
+  aiReading = undefined;
   layout.replaceChildren();
   interpretation.replaceChildren();
   byId('card-meanings').replaceChildren();
@@ -269,106 +302,69 @@ function reset(destination = 'spread-heading') {
   jumpTo(destination);
 }
 
-function handleWorkerMessage({ data }) {
-  if (!busy) return;
-
-  switch (data.type) {
-    case 'progress': {
-      if (data.percent != null) {
-        progress.hidden = false;
-        progress.value = data.percent;
-      }
-      break;
-    }
-    case 'generating':
-      progress.hidden = true;
-      setStatus('connecting');
-      break;
-    case 'complete':
-      setIdle('ready');
-      try {
-        localStorage.setItem(modelReadyKey, 'yes');
-      } catch {
-        // The cache check still finds the stored model.
-      }
-      status.classList.add('sr-only');
-      readButton.hidden = true;
-      modelNote.hidden = true;
-      readingSelection = {
-        lensIndex: data.selection.lensIndex,
-        question: selectQuestions(draw.key, data.selection.lensIndex)[0],
-      };
-      renderReading(displayCards());
-      break;
-    case 'error':
-      handleWorkerError();
-      break;
-  }
+function finishReading() {
+  setIdle('ready');
+  status.classList.add('sr-only');
+  readButton.hidden = true;
+  modelNote.hidden = true;
 }
 
-function handleWorkerError() {
-  stopWorker();
+function failReading() {
+  stopReading();
   setIdle('failed');
   readButtonKey = 'retry';
   readButton.textContent = copy(readButtonKey);
+  showFallbackReading();
   byId('meanings').open = true;
 }
 
-const downloadDialog = byId('download-dialog');
-const modelReadyKey = 'silver-grove-model-ready';
-
-async function modelIsStored() {
-  try {
-    if (localStorage.getItem(modelReadyKey) === 'yes') return true;
-  } catch {
-    // Fall through to the cache check.
-  }
-  try {
-    return 'caches' in self && await caches.has('transformers-cache');
-  } catch {
-    return false;
-  }
-}
-
-async function requestReading() {
-  if (!draw || busy) return;
-  if (worker || await modelIsStored()) {
-    startReading();
-    return;
-  }
-  downloadDialog.returnValue = '';
-  downloadDialog.showModal();
-}
-
-downloadDialog.addEventListener('close', () => {
-  if (downloadDialog.returnValue === 'confirm') startReading();
-  else readButton.focus();
-});
-
-function startReading() {
+async function startReading() {
   if (!draw || busy) return;
   interpretation.replaceChildren();
+  readingSelection = undefined;
   busy = true;
   setStatus('loading');
   readButton.disabled = true;
   cancelButton.hidden = false;
+  const current = new AbortController();
+  controller = current;
+  timer = setTimeout(() => current.abort(), 90 * 1000);
+  const readingLanguage = /\p{Script=Hebrew}/u.test(draw.question) ? 'he' : draw.question && /[a-z]/i.test(draw.question) ? 'en' : language;
+  aiReading = { language: readingLanguage, text: '', done: false };
   try {
-    if (!worker) {
-      worker = new Worker(new URL('./reading-worker.js?v=4', import.meta.url), { type: 'module' });
-      worker.onmessage = handleWorkerMessage;
-      worker.onerror = handleWorkerError;
-      worker.onmessageerror = handleWorkerError;
-    }
-    const { question, cards } = draw;
-    const inputLanguage = /\p{Script=Hebrew}/u.test(question) || (!question && language === 'he') ? 'he' : 'en';
-    const meanings = cards.map(card => {
-      const localized = localizeCard(card, inputLanguage);
-      return card.isReversed ? localized.reversed : localized.upright;
+    const response = await fetch('./api/reading', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        spread: draw.key,
+        language: readingLanguage,
+        question: draw.question,
+        cards: draw.cards.map(card => ({ id: card.id, reversed: card.isReversed })),
+      }),
+      signal: current.signal,
     });
-    worker.postMessage({ question, meanings, inputLanguage });
-    timer = setTimeout(handleWorkerError, 3 * 60 * 1000);
+    if (!response.ok || !response.body) throw new Error('Reading unavailable');
+    const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+    let started = false;
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      aiReading.text += value;
+      if (!started && aiReading.text.trim()) {
+        started = true;
+        setStatus('connecting');
+      }
+      renderAiReading(aiReading.text, false);
+    }
+    if (controller !== current) return;
+    if (aiReading.text.trim().length < 40) throw new Error('Empty reading');
+    aiReading.done = true;
+    renderAiReading(aiReading.text, true);
+    controller = undefined;
+    finishReading();
   } catch {
-    handleWorkerError();
+    if (controller !== current) return;
+    failReading();
   }
 }
 
@@ -382,9 +378,11 @@ form.addEventListener('submit', event => {
 });
 
 byId('reset-button').addEventListener('click', () => reset());
-readButton.addEventListener('click', requestReading);
+readButton.addEventListener('click', startReading);
 cancelButton.addEventListener('click', () => {
-  stopWorker();
+  stopReading();
+  aiReading = undefined;
+  interpretation.replaceChildren();
   setIdle('canceled');
   readButton.focus();
 });
