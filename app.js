@@ -1,7 +1,7 @@
 import { deck } from './deck.js';
 
 import { localizeCard } from './deck-he.js';
-import { spreads, translations } from './locale.js?v=7';
+import { spreads, translations } from './locale.js?v=8';
 import { lenses, generalLens } from './reading-content.js?v=4';
 import { hebrewLenses, hebrewGeneralLens } from './reading-he.js?v=4';
 import { composeReading } from './reading-compose.js?v=1';
